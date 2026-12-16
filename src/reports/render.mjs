@@ -1,0 +1,29 @@
+export function render(report, next) {
+  const {id,title,intro,area,sections}=report
+  return `<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} — Nethmi Shwetha</title>
+<meta property="og:image" content="https://anemidox.github.io/see/media/nethmi-shwetha.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#102d28;background:#f7faf5;font:17px/1.58 Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 6% 64px;box-sizing:content-box}
+nav,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a{color:#235441;text-underline-offset:5px}
+aside{justify-content:flex-start;border-block:1px solid #bdcec1;padding:18px 0;font-size:15px}
+img{width:56px;height:56px;border-radius:50%}
+small{display:block;margin:60px 0 16px;letter-spacing:2px;text-transform:uppercase;color:#456a37;font-weight:bold}
+h1{font:clamp(40px,6vw,70px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0}
+h1+p{font:24px/1.36 Georgia,serif}
+h2{font:28px Georgia,serif;margin:32px 0 6px}
+p{margin:0 0 18px}h1+p{margin-top:18px}
+footer{border-top:1px solid #bdcec1;margin-top:32px;padding-top:22px}
+@page{size:A4;margin:20mm}
+@media print{nav,footer{display:none}body{font-size:11pt;background:white}main{padding:0}small{margin-top:0}h1{font-size:32pt}h1+p{font-size:15pt}h2{font-size:16pt;margin-top:16px}}
+</style>
+<main><nav><a href="../index.html#reports">All reports</a><a download href="${id}.pdf">Download PDF</a></nav>
+<small>${area} · Practical summary</small><h1>${title}</h1><p>${intro}</p>
+<aside><img src="../media/portrait.webp" alt=""><div>Based on <a href="https://www.linkedin.com/in/nethmi-shwetha-b63365310/recent-activity/all/">Nethmi Shwetha’s LinkedIn post</a><br>Portfolio summary of undergraduate coursework</div></aside>
+${sections.map(([heading,body])=>`<h2>${heading}</h2><p>${body}</p>`).join('\n')}
+<footer><a href="../index.html#projects">Lab work</a><a href="${next.id}.html">Next · ${next.area}</a></footer></main></html>`
+}

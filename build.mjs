@@ -13,3 +13,12 @@ mkdirSync('dist/media',{recursive:true})
 writeFileSync('dist/index.html',page)
 for(const asset of ['Nethmi-Shwetha.pdf','media/portrait.webp'])copyFileSync('src/'+asset,'dist/'+asset)
 console.log('Built dist/index.html')
+
+import {reports} from './src/content/reports.mjs'
+import {render} from './src/reports/render.mjs'
+copyFileSync('src/media/nethmi-shwetha.jpg','dist/media/nethmi-shwetha.jpg')
+mkdirSync('dist/reports',{recursive:true})
+reports.forEach((report,index)=>{
+  writeFileSync('dist/reports/'+report.id+'.html',render(report,reports[(index+1)%reports.length]))
+  if(!process.argv.includes('--html-only')) copyFileSync('src/reports/'+report.id+'.pdf','dist/reports/'+report.id+'.pdf')
+})

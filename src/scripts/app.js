@@ -6,7 +6,7 @@ function toggle(open){
 menu.onclick=()=>toggle(!links.classList.contains('show'))
 links.onclick=()=>toggle(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('show')){toggle(false);menu.focus()}})
-const slider=document.querySelector('input')
+const slider=document.querySelector('#front')
 // Rf is stored in thousandths. Compute distance in micrometres.
 let distance=(front,rf)=>front*rf
 function update(){
@@ -29,3 +29,28 @@ function dismiss(event){
 }
 document.addEventListener('pointerdown',dismiss)
 document.addEventListener('focusin',dismiss)
+
+// Index the published titles without fetching LinkedIn or sending queries.
+const search=document.querySelector('#search')
+const topic=document.querySelector('#topic')
+const titles=[...document.querySelectorAll('#archive li')]
+function filterPosts(){
+  const query=search.value.trim().toLowerCase()
+  let found=0
+  for(const item of titles){
+    const group=[5,11,18,22].findIndex(end=>item.value<=end)+1
+    item.hidden=(+topic.value!==0 && +topic.value!==group) ||
+      !('part '+item.value+' '+item.textContent.toLowerCase()).includes(query)
+    if(!item.hidden)found++
+  }
+  document.querySelector('#count').textContent=found?found+' of 22 posts':'No matches. Try another topic or clear the filters.'
+}
+document.querySelector('.tools').hidden=false
+search.oninput=topic.onchange=filterPosts
+document.querySelector('#reset').onclick=()=>{
+  search.value=''
+  topic.value='0'
+  filterPosts()
+  search.focus()
+}
+filterPosts()

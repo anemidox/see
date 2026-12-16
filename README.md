@@ -13,9 +13,9 @@ Open http://127.0.0.1:8080/ and stop with Ctrl+C. If port 8080 is busy, use anot
 ## Editing
 
 - Edit src/index.html, src/styles/style.css and src/scripts/app.js. The script embeds a WebAssembly integer multiplier for the chromatography chart with a JavaScript fallback.
-- src/media/portrait.webp is the optimized 400 × 400 portrait. The original JPEG stays outside the hosted folder.
+- src/media/portrait.webp is the optimized 400 × 400 portrait. The supplied JPEG is in src/media/nethmi-shwetha.jpg for link previews.
 - Edit src/cv.html and print to A4 PDF without browser headers and footers. Save as src/Nethmi-Shwetha.pdf when the résumé changes.
-- Preview edits before building by using --directory src in the server command.
+- Use dist for preview after building so generated report links resolve.
 
 ## Build and check
 
@@ -40,3 +40,9 @@ GitHub runs its built-in Pages workflow when gh-pages changes. After editing, ru
     git subtree push --prefix dist origin gh-pages
 
 Check https://github.com/anemidox/see/actions for deployment progress.
+
+## Reports and writing
+
+Edit the practical summaries in src/content/reports.mjs and the shared report layout in src/reports/render.mjs. These summaries are based on undergraduate posts. The original university reports are not included. The searchable PCR title index lives in src/index.html. Filtering stays in the browser.
+
+For a new or revised report, run `node build.mjs --html-only`, open its HTML in dist/reports, and print it on A4 without browser headers and footers to src/reports using the matching PDF name. Run the normal build and checks again. Report pages and PDFs load on demand.
