@@ -1,0 +1,92 @@
+*{box-sizing:border-box}
+html{--lime:#d5ff95;--ink:#071e1c;--green:#41683b;--line:#b4c8bd;scroll-behavior:smooth}
+body{margin:0;font:1rem Arial,sans-serif;color:var(--ink);background:#fafcf8}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1caaa1;outline-offset:5px}
+.skip{position:absolute;top:-100px;background:white;padding:16px;z-index:5}
+.skip:focus{top:6px}
+section{padding:clamp(64px,7vw,120px) max(6vw,(100vw - 1360px)/2)}
+#home{display:grid;grid-template-columns:52% 48%;grid-template-rows:auto 1fr auto;align-items:center;min-height:100svh;padding-block:0;color:white;background:radial-gradient(ellipse 45% 68% at 74% 47%,#245d50,transparent),var(--ink);overflow:clip}
+header,.base,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;padding:24px 0}
+header{position:relative;z-index:2;border-bottom:1px solid #fff3}
+.logo,nav,.actions,.button,small,.base span{display:flex;align-items:center;gap:10px}
+.logo{font:bold 1.65rem Georgia;letter-spacing:-1px}
+nav{gap:clamp(16px,2vw,36px);font-size:.94rem}
+nav a,.base a,footer a{padding:12px 0}
+nav a:hover,.base a:hover,footer a:hover{color:var(--lime);text-decoration:underline;text-underline-offset:7px}
+button{display:none}
+.button{border-radius:40px;background:var(--lime);color:var(--ink);padding:0 24px;min-height:50px;font-size:.94rem;font-weight:600;justify-content:center}
+.outline{background:#ffffff08;color:white;border:1px solid #ffffff82}
+header .button{min-height:44px;font-size:.875rem}
+.button:hover{background:white;color:var(--ink)}
+.intro{grid-column:1;grid-row:2;padding:clamp(42px,6vh,90px) 0;position:relative}
+small{color:var(--green);font:bold .82rem Arial;text-transform:uppercase;letter-spacing:2.3px}
+small:before{content:"";width:40px;height:1px;background:currentColor}
+h1,h2{font:normal clamp(5rem,min(9.6vw,14svh),9.5rem)/.89 Georgia,serif;letter-spacing:-.055em;margin:24px 0 32px}
+i{color:var(--green)}
+#home i,#contact i,#home small,#contact small{color:var(--lime)}
+.role{font-size:clamp(1.2rem,1.7vw,1.75rem);letter-spacing:-.025em;text-wrap:balance}
+p{line-height:1.64;font-size:clamp(1rem,1.3vw,1.15rem);max-width:52ch;margin:14px 0 28px;text-wrap:pretty}
+.intro p,#contact p{color:#c2d7cf}
+.actions{gap:12px;flex-wrap:wrap}
+.base,footer{border-top:1px solid #fff3;font-size:.9rem;color:#d6e4de;flex-wrap:wrap}
+.base span:before{content:"";width:10px;height:10px;border:1px solid var(--lime);border-radius:50%;box-shadow:inset 0 0 0 3px var(--ink);background:var(--lime)}
+.orbit{position:relative;grid-column:2;grid-row:2;justify-self:center;width:min(74%,420px);isolation:isolate}
+.portrait{display:block;width:100%;height:auto;border-radius:50%;outline:1px solid #d5ff9580;outline-offset:12px}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.orbit:before{inset:-21%;background:repeating-conic-gradient(#c6ffe880 0 .28deg,transparent .28deg 3deg);mask:radial-gradient(closest-side,transparent 86%,black 86% 91%,transparent 91%)}
+.orbit:after{inset:-16%;background:radial-gradient(circle at 21% 11%,var(--lime) 0 1.6%,transparent 1.8%),radial-gradient(circle at 89% 79%,#7bdfc8 0 1.1%,transparent 1.3%),radial-gradient(closest-side,transparent 99.4%,#c6ffe850 99.5% 99.8%,transparent)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;margin-top:32px}
+h2{font-size:clamp(3rem,6vw,6.5rem);line-height:1;margin:24px 0 44px}
+.split h2,.split p:first-child{margin-top:0}
+strong{line-height:1.45}
+#projects,#credentials{background:#eaf2e9}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:clamp(1.32rem,2vw,2.25rem) Georgia;padding:24px 50px 24px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font:1.5rem Arial;border:1px solid var(--line);width:34px;line-height:34px;text-align:center;border-radius:50%}
+[open] summary:after{content:"−";background:var(--lime);border-color:transparent}
+summary:hover{color:var(--green)}
+details p{overflow-wrap:anywhere}
+.demo{background:white;padding:clamp(18px,3vw,36px);margin-bottom:36px;border-radius:22px;align-self:start}
+input{display:block;width:100%;height:44px;accent-color:#31604a;margin:5px 0 12px;cursor:pointer}
+output{float:right;font-variant-numeric:tabular-nums}
+#chart b{display:block;height:9px;border-radius:6px;background:var(--color);margin:9px 0 19px}
+#writing .button{width:fit-content;margin-bottom:32px}
+#writing .button:hover{background:var(--ink);color:white}
+#contact{background:var(--ink);color:white;padding-bottom:0}
+#contact>a{font-size:clamp(1.3rem,3vw,3rem);border-bottom:1px solid var(--lime)}
+footer{margin-top:80px}
+@media(max-width:960px){
+header{padding:14px 0}
+button{display:grid;place-items:center;order:3;width:44px;height:44px;background:none;color:white;border:none;cursor:pointer}
+header .button{margin-left:auto}
+nav{display:none;position:absolute;inset:100% 0 auto;background:#11332c;border-radius:16px;padding:16px;box-shadow:0 15px 35px #0004;max-height:75svh;overflow:auto}
+nav.show{display:grid;gap:0}
+nav a{padding:14px}
+.split{grid-template-columns:1fr;gap:0}
+h1{font-size:10vw}
+.button{padding-inline:16px}
+}
+@media(max-width:700px){
+#home{grid-template-columns:100%;grid-template-rows:auto auto 1fr auto;background:radial-gradient(ellipse 70% 35% at 50% 25%,#245d50,transparent),var(--ink)}
+.orbit{grid-column:1;width:min(46vw,200px);margin:48px auto 34px}
+.portrait{outline-offset:6px}
+.intro{grid-row:3;padding:12px 0 26px}
+h1{font-size:min(19vw,6.3rem);margin:17px 0 22px}
+.logo{font-size:1.3rem;gap:4px}
+.logo svg{width:26px}
+.actions{gap:8px}
+.button,header .button{padding-inline:12px;font-size:.85rem}
+.base,footer{font-size:.8rem;padding:12px 0}
+header{gap:4px}
+h2{font-size:min(12vw,4.5rem)}
+}
+@media(max-width:365px){.actions .button{flex:auto}}
+@media(prefers-reduced-motion:no-preference){
+.button,summary{transition:background-color .18s,color .18s}
+.orbit:after{transition:transform .7s ease-out}
+.orbit:hover:after{transform:rotate(25deg)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
