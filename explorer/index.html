@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar energy explorer · Sample data | Nethmi Shwetha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6ef;color:#12352e;font:1rem/1.5 Arial,sans-serif}
+header{background:#0b3029;color:white}main,nav{max-width:1100px;padding:24px 5%;margin:auto}
+nav,.row,.controls,.axis{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}nav a{font-weight:bold}
+h1{font:clamp(2.7rem,6vw,5rem)/1 Georgia;letter-spacing:-.05em;margin:20px 0}
+p{max-width:70ch}small{color:#cdf79a;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+section{background:white;padding:clamp(14px,3vw,32px);border-radius:22px;margin:25px 0;border:1px solid #dae4dc}
+label{flex:auto;font-weight:bold}
+select,.download{display:block;font:inherit;border-radius:10px;padding:11px 12px;margin-top:6px}
+select{background:white;color:inherit;width:100%;border:1px solid #9bb3a7;font-weight:normal}
+.download{background:#153d32;color:white;text-decoration:none}
+.controls{align-items:end}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}
+strong{display:block;font:clamp(1.3rem,3vw,2.3rem) Georgia}
+svg{cursor:crosshair;width:100%;display:block;height:220px;background:repeating-linear-gradient(#dce6da 0 1px,transparent 1px 25%)}
+.axis{font-size:.88rem;margin:8px 0}
+input{width:100%;height:34px;accent-color:#23684f}
+summary{cursor:pointer;font-size:1.2rem;font-weight:bold;padding:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #dae4dc;padding:9px 2px}td:first-child,th:first-child{text-align:left}
+:focus-visible{outline:3px solid #389f85;outline-offset:3px}
+@media(max-width:560px){table{font-size:.8rem}.stats{font-size:.84rem}.stats strong{font-size:1.1rem}.download{width:100%;text-align:center}}
+
+header{position:sticky;top:0;z-index:2}
+nav{padding-block:6px}
+nav a{min-height:44px;display:inline-flex;align-items:center}
+main{padding-block:20px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(2rem,5.4vw,4rem);margin:6px 0 10px}
+main>p{margin:0}
+section{margin:14px 0}
+label{font-size:.9rem}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+select,.download{height:46px;line-height:22px;padding:0 12px;font-size:1rem;cursor:pointer}
+.download{display:flex;align-items:center;justify-content:center}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,#165d42 51%) right 15px center/5px 5px no-repeat,linear-gradient(135deg,#165d42 50%,transparent 51%) right 10px center/5px 5px no-repeat,white;padding-right:23px}
+.modes,.pager{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.modes{padding:4px;border-radius:14px;background:#e8f1e8;margin-top:18px}
+button{font:600 .93rem Arial;color:inherit;cursor:pointer;border:none;border-radius:11px;min-height:44px;padding-inline:14px}
+.modes button{flex:1;background:none}
+button[aria-pressed=true],.pager button{background:#153d32;color:white}
+.pager button:disabled{background:#eaf1ec;color:#52665e}
+.stats{margin:18px 0}
+input{appearance:none;height:44px;margin:0;display:block;background:linear-gradient(#9dbbaa,#9dbbaa) center/100% 5px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:#18563f;border:3px solid white;box-shadow:0 2px 6px #0003;border-radius:50%}
+input::-moz-range-thumb{width:20px;height:20px;background:#18563f;border:3px solid white;border-radius:50%}
+output{color:#164d37;background:#ecf4eb;border-radius:10px;font-weight:bold;display:block;text-align:center;padding:10px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font:1.25rem Georgia,serif;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:20px Arial;width:30px;line-height:30px;text-align:center;border-radius:50%;flex:none;background:#d6ebdb}
+details[open] summary:after{content:"−"}
+#quiz h2{font:2rem Georgia;margin:0}
+#guide{background:transparent;padding:0;border:none}
+#records{font-size:.95rem}
+@media(max-width:820px){
+.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel{padding:14px}
+nav small{font-size:.73rem}
+.stats{margin:12px 0}
+main>p{font-size:.94rem}
+svg{height:clamp(116px,19svh,200px)}
+#records{padding:12px}
+}
+@media(max-width:500px){
+main,nav{padding-inline:4%}
+select{padding-left:8px}
+
+.controls label:nth-child(3){grid-column:1;grid-row:2}
+.download{grid-row:2;white-space:nowrap;font-size:.9rem}
+.stats strong{font-size:clamp(.92rem,4.25vw,1.18rem)}
+.modes{margin-top:10px}
+button{padding-inline:8px}
+#panel{padding:12px}
+main{padding-top:10px}
+#records{font-size:.82rem}
+}
+@media(max-width:375px){
+.controls label:nth-child(3){grid-column:1/-1}
+.download{grid-column:1/-1;grid-row:3;height:44px}
+table{font-size:.77rem}
+}
+</style>
+<header><nav><a href="../index.html#sample">Portfolio</a><small>Simulated data</small></nav></header>
+<main><h1>Solar energy explorer</h1>
+<p>Four fictional buildings, 365 days each. These simulated 2025 readings are separate from university coursework.</p>
+<noscript>Enable JavaScript to generate and explore this sample dataset.</noscript>
+<section hidden id="panel">
+<div class="controls"><label>Building<select id="building"><option>House</option><option>Library</option><option>Workshop</option><option>School</option></select></label>
+<label>Period<select id="month"><option value="0">Full year</option></select></label>
+<label>Daily metric<select id="metric"><option>Solar</option><option>Energy use</option><option>Net energy</option><option>Sun hours</option></select></label>
+<a class="download" id="csv">Download CSV</a></div>
+<div class="modes" role="group" aria-label="Explore readings"><button>Chart</button><button>Table</button><button>Quiz</button></div>
+<div id="plot"><div class="stats" aria-live="polite"><div>Daily mean<strong></strong></div><div>Lowest<strong></strong></div><div>Highest<strong></strong></div></div>
+<div class="axis"><span id="scale"></span><span id="days"></span></div>
+<svg viewBox="0 0 900 220" preserveAspectRatio="none" role="img" aria-label="Daily readings. The table below lists each value.">
+<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#53b688" stop-opacity=".46"/><stop offset="1" stop-color="#53b688" stop-opacity=".05"/></linearGradient></defs>
+<path fill="url(#fill)"/><path stroke="#287255" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
+<line x1="0" x2="900" stroke="#546e62" stroke-dasharray="6 5"/>
+<line y1="0" y2="220" stroke="#c3691f" stroke-width="3"/>
+</svg>
+<div class="axis"><span id="first"></span><span id="last"></span></div>
+<label for="day">Tap the chart or move the slider</label><input type="range" id="day" min="0" value="0">
+<output id="reading"></output></div>
+</section>
+<section id="quiz" hidden><h2>Explore the numbers</h2><p>Try these questions for the selected period. Open each one to compare your answer.</p>
+<details><summary>Which day generated the most electricity?</summary><p id="peak"></p></details>
+<details><summary>How often did generation exceed use?</summary><p id="surplus"></p></details>
+<details><summary>What was the total energy balance?</summary><p id="balance"></p></details>
+<details><summary>Did the sunniest day also have the highest output?</summary><p id="sunny"></p></details>
+</section>
+<section id="guide"><details><summary>How to read this example</summary>
+<p>Choose a month and a metric. Move the slider to read a day’s value, or use the arrow keys. The dashed line marks zero. Energy balance equals solar generation minus electricity use. Positive values indicate a daily surplus.</p>
+<p>Each building uses the same simulated weather. The library, workshop and school have different panel capacities and weekday demand. Weekend demand is lower in the school and library scenarios. Generation is calculated from sunshine hours and a varying output factor. The CSV includes every metric for the selected period, with dates in YYYY-MM-DD format.</p></details>
+</section><section hidden id="records"><div class="pager"><button id="prev">Previous</button><span id="pages" aria-live="polite"></span><button id="next">Next</button></div><table aria-label="Daily readings"><thead><tr><th>Date</th><th>Solar<br>kWh</th><th>Use<br>kWh</th><th>Net<br>kWh</th><th>Sun<br>h</th></tr></thead><tbody></tbody></table></section>
+<a href="../index.html#energy">View all four annual reports</a></main>
+<script src="data.js"></script><script src="explorer.js"></script></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop · Simulated solar energy report</title>
+<meta name="description" content="2025 solar generation and demand for a fictional workshop. Interactive monthly readings, annual balance and downloadable sample data.">
+<style>
+*{box-sizing:border-box}
+body{font:1rem/1.55 Arial,sans-serif;color:#133e34;background:#f7faf5;margin:auto;padding:0 5vw 48px;max-width:980px}
+nav,footer{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{position:sticky;top:0;background:#f7faf5;padding:12px 0;border-bottom:1px solid #bfd1c6;z-index:1}
+a{color:#134d41;font-weight:bold;text-underline-offset:4px}
+nav a,footer a{font-size:.9rem;display:inline-flex;align-items:center;border:1px solid #9bbcae;border-radius:30px;padding:0 16px;min-height:44px;text-decoration:none}
+nav a:last-child,footer a:first-child{background:#154b39;color:white}
+small{display:block;text-transform:uppercase;letter-spacing:1.6px;font-weight:bold;margin:32px 0 12px}
+h1,h2{font:clamp(2.35rem,6vw,4rem)/1 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
+h2{font-size:1.65rem;margin-top:28px}
+p{margin:10px 0 16px}
+.stats{background:#103d32;color:white;border-radius:18px;padding:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+b{display:block;color:#d7faac;font:clamp(1.25rem,3vw,2rem) Georgia}
+table{width:100%;font-size:.95rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+th,td{padding:10px 0;text-align:right;border-bottom:1px solid #ccdbd0}
+th:first-child{text-align:left}
+td:last-child{width:28%;background:linear-gradient(90deg,transparent 49.6%,#b9cbba 49.6% 50.4%,transparent 50.4%)}
+span{display:block;height:10px;border-radius:3px;background:#288260;margin-left:50%}
+.negative{background:#b45b31}
+footer{margin-top:24px}
+@media(max-width:600px){table{font-size:.84rem}td:last-child{width:14%}.stats{font-size:.875rem;padding:14px}.stats div:last-child{flex-basis:100%}nav a,footer a{font-size:.84rem;padding:0 10px}}
+@page{size:A4;margin:15mm}
+@media print{body{padding:0;background:white;font-size:10pt}nav,footer{display:none}table{font-size:10pt}td,th{padding:4px 0}h1{font-size:28pt}h2{font-size:16pt}small{margin-top:0}.stats,span,td{print-color-adjust:exact}b{font-size:18pt}}
+</style>
+<nav><a href="../index.html#energy">Sample reports</a><a href="workshop.pdf" download>Download PDF</a></nav>
+<main><small>Simulated data · 2025</small>
+<h1>Workshop solar report</h1><p>How does a workshop with high, relatively steady demand perform across the year?</p>
+<div class="stats"><div>Solar generation<b>21,896.4 kWh</b></div><div>Electricity use<b>21,473.8 kWh</b></div><div>Annual balance<b>422.6 kWh</b></div></div>
+<h2>What the year shows</h2>
+<p>Generation met or exceeded daily demand on 189 of 365 days. The average daily balance was -1.2 kWh on weekdays and 7.0 kWh on weekends. Apr had the highest monthly balance at 602.1 kWh.</p>
+<h2>Monthly totals in kWh</h2>
+<p>Choose a month to explore its daily readings. Bars to the left of centre show a deficit. Bars to the right show a surplus.</p>
+<table><thead><tr><th>Month</th><th>Solar</th><th>Use</th><th>Net</th><th aria-label="Balance chart"></th></tr></thead><tbody>
+<tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=1">Jan</a></th><td>1,952.1</td><td>1,879.9</td><td>72.2</td><td><span class="" style="width:5.7558545092177384%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=2">Feb</a></th><td>1,946.7</td><td>1,606.4</td><td>340.3</td><td><span class="" style="width:27.129048330842053%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=3">Mar</a></th><td>2,183.1</td><td>1,788.9</td><td>394.2</td><td><span class="" style="width:31.42600896860986%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=4">Apr</a></th><td>2,429.1</td><td>1,827.0</td><td>602.1</td><td><span class="" style="width:48%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=5">May</a></th><td>2,256.6</td><td>1,836.6</td><td>420.0</td><td><span class="" style="width:33.482810164424514%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=6">Jun</a></th><td>1,958.4</td><td>1,689.8</td><td>268.6</td><td><span class="" style="width:21.413054309915296%;margin-left:50%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=7">Jul</a></th><td>1,714.2</td><td>1,894.8</td><td>-180.6</td><td><span class="negative" style="width:14.397608370702539%;margin-left:35.60239162929746%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=8">Aug</a></th><td>1,517.7</td><td>1,897.4</td><td>-379.7</td><td><span class="negative" style="width:30.2700548081714%;margin-left:19.7299451918286%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=9">Sep</a></th><td>1,285.2</td><td>1,713.9</td><td>-428.7</td><td><span class="negative" style="width:34.17638266068759%;margin-left:15.823617339312413%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=10">Oct</a></th><td>1,386.9</td><td>1,781.8</td><td>-394.9</td><td><span class="negative" style="width:31.481813652217234%;margin-left:18.518186347782766%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=11">Nov</a></th><td>1,528.2</td><td>1,776.8</td><td>-248.6</td><td><span class="negative" style="width:19.81863477827603%;margin-left:30.18136522172397%"></span></td></tr><tr><th scope="row"><a href="../explorer/index.html?building=workshop&amp;month=12">Dec</a></th><td>1,738.2</td><td>1,780.5</td><td>-42.3</td><td><span class="negative" style="width:3.37219730941704%;margin-left:46.62780269058296%"></span></td></tr>
+</tbody></table>
+<h2>About the data</h2><p>This fictional building shares the same simulated weather as the three other scenarios. Net energy is generation minus use. Daily totals do not show when power was needed, so a daily surplus does not imply independence from the grid.</p>
+</main><footer><a href="../explorer/index.html?building=workshop">Explore daily data</a><a href="workshop.csv" download>Monthly CSV</a></footer></html>

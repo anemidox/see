@@ -1,0 +1,13 @@
+simulated_building,month,solar_kWh,use_kWh,net_kWh
+School,Jan,1627.3,1202.2,425.1
+School,Feb,1622.8,1003.6,619.2
+School,Mar,1820,1096,724
+School,Apr,2024.9,1155.8,869.1
+School,May,1881.2,1163.5,717.7
+School,Jun,1632.7,1067,565.7
+School,Jul,1429.2,1233,196.2
+School,Aug,1265.5,1163.8,101.7
+School,Sep,1071.9,1107.7,-35.8
+School,Oct,1156.6,1139.8,16.8
+School,Nov,1274.3,1079.9,194.4
+School,Dec,1449.4,1131.7,317.7
