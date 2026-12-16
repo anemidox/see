@@ -30,4 +30,13 @@ Refresh the browser. The build inlines CSS and JS, copies the portrait and PDF, 
 
 https://anemidox.github.io/see/
 
-Push to main to build, test and deploy dist automatically. To redeploy manually, open Actions, select Deploy portfolio and choose Run workflow.
+GitHub runs its built-in Pages workflow when gh-pages changes. After editing, run these commands from main.
+
+    node build.mjs
+    node tests/check.mjs
+    git add src dist
+    git commit -m "Update portfolio"
+    git push origin main
+    git subtree push --prefix dist origin gh-pages
+
+Check https://github.com/anemidox/see/actions for deployment progress.
