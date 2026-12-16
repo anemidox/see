@@ -46,3 +46,7 @@ Check https://github.com/anemidox/see/actions for deployment progress.
 Edit the practical summaries in src/content/reports.mjs and the shared report layout in src/reports/render.mjs. These summaries are based on undergraduate posts. The original university reports are not included. The searchable PCR title index lives in src/index.html. Filtering stays in the browser.
 
 For a new or revised report, run `node build.mjs --html-only`, open its HTML in dist/reports, and print it on A4 without browser headers and footers to src/reports using the matching PDF name. Run the normal build and checks again. Report pages and PDFs load on demand.
+
+## Sample explorer
+
+The standalone src/explorer folder contains a deterministic demo of 365 days of synthetic energy readings. There are four metrics per day. Filters, questions and CSV export run locally. No real experimental records are represented. The preview shows the first week and is checked against the generated data by tests/check.mjs.

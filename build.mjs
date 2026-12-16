@@ -22,3 +22,6 @@ reports.forEach((report,index)=>{
   writeFileSync('dist/reports/'+report.id+'.html',render(report,reports[(index+1)%reports.length]))
   if(!process.argv.includes('--html-only')) copyFileSync('src/reports/'+report.id+'.pdf','dist/reports/'+report.id+'.pdf')
 })
+
+mkdirSync('dist/explorer',{recursive:true})
+for(const file of ['index.html','explorer.js'])copyFileSync('src/explorer/'+file,'dist/explorer/'+file)

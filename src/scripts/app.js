@@ -54,3 +54,23 @@ document.querySelector('#reset').onclick=()=>{
   search.focus()
 }
 filterPosts()
+
+// Keep navigation in sync with the section below the sticky header.
+const sections=[...document.querySelectorAll('main>section')]
+let pending=false
+function markSection(){
+  pending=false
+  const bottom=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+  const active=bottom?sections.at(-1):sections.findLast(s=>s.getBoundingClientRect().top<=Math.max(100,innerHeight*.25))
+  for(const link of links.children){
+    if(active && link.hash==='#'+active.id){
+      if(!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location')
+    }else if(link.hasAttribute('aria-current'))link.removeAttribute('aria-current')
+  }
+}
+function queueSection(){
+  if(!pending){pending=true;requestAnimationFrame(markSection)}
+}
+addEventListener('scroll',queueSection,{passive:true})
+addEventListener('resize',queueSection)
+markSection()
