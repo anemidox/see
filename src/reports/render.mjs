@@ -45,11 +45,13 @@ h2{font-size:1.45rem;margin-top:20px}
 }
 @page{size:A4;margin:20mm}
 @media print{figure,nav,footer{display:none}body{font-size:11pt;background:white}main{padding:0}small{margin-top:0}h1{font-size:32pt}h1+p{font-size:15pt}h2{font-size:16pt;margin-top:16px}}
-</style>
-<main><nav><a href="../index.html#reports">All reports</a><a download href="${id}.pdf">Download PDF</a></nav>
+@media screen{html{scroll-padding-top:78px}body{padding-bottom:52px}.reading{height:3px;position:fixed;top:0;left:0;background:#69c394;z-index:4;width:0}.backtop{position:fixed;right:18px;bottom:16px;display:grid;place-items:center;height:44px;padding:0 14px;border-radius:24px;color:white;background:#104838;text-decoration:none;font:bold 14px Arial}.backtop[hidden]{display:none}}
+@media print{.backtop,.reading{display:none}}
+</style><script defer src="../reader.js"></script>
+<main><nav><a href="../reports.html">All reports</a><a download href="${id}.pdf">Download PDF</a></nav>
 <small>${area} · Practical summary</small><h1>${title}</h1><p>${intro}</p>
 <aside><img src="../media/portrait.webp" alt=""><div>Based on <a href="https://www.linkedin.com/in/nethmi-shwetha-b63365310/recent-activity/all/">Nethmi Shwetha’s LinkedIn post</a><br>Portfolio summary of undergraduate coursework</div></aside>
 <figure><img src="../media/${id}.webp" alt=""><figcaption>AI illustration</figcaption></figure>
 ${sections.map(([heading,body])=>`<h2>${heading}</h2><p>${body}</p>`).join('\n')}
-<footer><a href="../index.html#projects">Lab work</a><a href="${next.id}.html">Next · ${next.area}</a></footer></main></html>`
+<footer><a href="../research.html#projects">Lab work</a><a href="${next.id}.html">Next · ${next.area}</a></footer></main></html>`
 }

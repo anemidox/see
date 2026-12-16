@@ -1,62 +1,69 @@
 # Nethmi Shwetha
 
-The portfolio runs without package installation, a framework or a third-party runtime. All media and fonts are local or system resources.
+[Live portfolio](https://see.dhanuja.me/) · [GitHub Pages deployments](https://github.com/anemidox/see/actions)
 
-## Local preview
+This is a static portfolio. The home page introduces the student and highlights her work in a continuous scroll. Dedicated pages let readers jump straight to an article, project, report or gallery entry. The site uses local images, system fonts and browser APIs. No server application, package installation, database or third-party runtime is required.
 
-From the nethmi directory, run this command with Python 3.
+## Run locally
 
-    python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+From this directory, use Node.js 22 or newer and Python 3.
 
-Open http://127.0.0.1:8080/ and stop with Ctrl+C. If port 8080 is busy, use another port in both places. For offline viewing open dist/index.html directly. LinkedIn links require internet.
+```sh
+node build.mjs
+node tests/check.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
 
-## Editing
-
-- Edit src/index.html, src/styles/style.css and src/scripts/app.js. The script embeds a WebAssembly integer multiplier for the chromatography chart with a JavaScript fallback.
-- src/media/portrait.webp is the optimized 400 × 400 portrait. The supplied JPEG is in src/media/nethmi-shwetha.jpg for link previews.
-- Edit src/cv.html and print to A4 PDF without browser headers and footers. Save as src/Nethmi-Shwetha.pdf when the résumé changes.
-- Use dist for preview after building so generated report links resolve.
-
-## Build and check
-
-Use Node.js 22 or newer. No npm install is needed.
-
-    node build.mjs
-    node tests/check.mjs
-
-Refresh the browser. The build inlines CSS and JS, copies the portrait and PDF, and preserves the CV URL. Publish only dist. Never edit generated files there directly. The test checks local references, the PDF signature, initial file size and 303 chart calculations. The reported size excludes the on-demand PDF and HTTP headers.
-
-## GitHub Pages
-
-https://see.dhanuja.me/
-
-GitHub runs its built-in Pages workflow when gh-pages changes. The main branch contains the editable source. The deployment branch includes a separately configured custom domain. Preserve its CNAME and review remote changes before publishing. Never force push over remote changes.
-
-    node build.mjs
-    node tests/check.mjs
-    git add src dist
-    git commit -m "Update portfolio"
-    git push origin main
-
-Check https://github.com/anemidox/see/actions for deployment progress.
-
-## Reports and writing
-
-Edit the practical summaries in src/content/reports.mjs and the shared report layout in src/reports/render.mjs. These summaries are based on undergraduate posts. The original university reports are not included. The searchable PCR title index lives in src/index.html. Filtering stays in the browser.
-
-For a new or revised report, run `node build.mjs --html-only`, open its HTML in dist/reports, and print it on A4 without browser headers and footers to src/reports using the matching PDF name. Run the normal build and checks again. Report pages and PDFs load on demand.
-
-## Sample explorer
-
-The standalone src/explorer folder contains 365 days of simulated energy readings for each of four fictional buildings. Four metrics per building per day give 5,840 values. The table shows seven rows per page. Filters, questions and CSV export run locally. No real experimental records are represented. The preview shows the first week and is checked against the generated data by tests/check.mjs.
-
+Open [the preview](http://127.0.0.1:8080/) and stop the server with Ctrl+C. If port 8080 is busy, change the port in both places. After editing, rerun the build and refresh the browser. The checked-in `dist/index.html` also opens directly for local reading. Browser sharing and PDF display depend on the browser, and LinkedIn requires an internet connection.
 
 ## Navigation
 
-The site opens one section at a time. Direct links such as `#reports`, `#archive`, `#interests` and `#sample` work with browser history. The bottom bar is available on phones and tablets. Open More, use the search icon, or press Ctrl/Command + K to find any section, report or CV. Escape closes the menu. Without JavaScript the main portfolio displays all sections as a document.
+- The top navigation and the bottom bar on smaller screens link directly to the main pages. More opens additional destinations. Ctrl+K or Command+K opens site search. Escape closes the menu or dialog.
+- `about.html` contains education, work experience, skills and languages. `training.html` lists four training records.
+- `research.html#projects` has three practicals and a chromatography chart. Its embedded WebAssembly multiplier falls back to JavaScript. `research.html#interests` lists research interests.
+- `reports.html#coursework` and `reports.html#energy` filter the report library. Desktop users with an inline PDF viewer can preview PDFs. Other browsers follow the regular file link.
+- `writing.html` contains four short articles adapted from supplied posts. `writing.html#archive` is a searchable index of 22 PCR post titles with a link to the original LinkedIn activity.
+- `gallery.html` includes filters and a viewer with swipe, arrow-key and button controls. A link such as `gallery.html#fern` opens a specific illustration.
+- `explorer/index.html` uses simulated data from four fictional buildings. A link such as `explorer/index.html?building=school&month=2` selects a building and month. Readers can switch between a chart, a paginated table and questions, and export a CSV.
+- The home page redirects earlier fragment links such as `#reports`, `#projects`, `#archive` and `#sample` to the corresponding pages when scripting is enabled.
 
-## Annual reports and cover art
+## Edit the site
 
-The energy explorer and annual report generator share src/explorer/data.js. The four fictional building profiles are demonstrations, separate from the three coursework summaries. The report illustrations and solar panel image are AI-generated. The profile photo was supplied for the portfolio.
+| Path | Contents |
+| --- | --- |
+| `src/views/layout.mjs` | Shared navigation, dialogs, metadata, old links and footer |
+| `src/views/pages.mjs`, `src/views/*.html` | Page layout and home, profile, practical, interest and chart sections |
+| `src/content/journal.mjs`, `src/content/series.json` | Articles, training, gallery and PCR titles |
+| `src/styles/style.css`, `src/scripts/` | Shared responsive styles, interactions and report reading controls |
+| `src/content/reports.mjs`, `src/reports/` | Coursework summaries, report templates and PDF copies |
+| `src/explorer/` | Simulated readings, charts and the explorer interface |
+| `src/media/` | Supplied profile photo, optimized portrait and AI illustrations |
+| `src/cv.html`, `src/Nethmi-Shwetha.pdf` | CV source and downloadable copy |
+| `dist/` | Generated site for GitHub Pages. Edit the source and rebuild to update it |
 
-Run `node export-energy.mjs` after changing the simulation or annual report layout. This optional authoring step uses a local Chromium executable (override with CHROMIUM). Follow with `node build.mjs` and `node tests/check.mjs`. Normal builds reuse the checked-in PDFs. No browser installation is required on the host.
+The portrait is the supplied photograph. The gallery and cover art are AI illustrations. The three coursework reports summarize student posts. They are separate from the four simulated annual reports. The explorer generates 365 daily records for each building with four values per day. The annual reports use the same data.
+
+### Documents and checks
+
+- To update the CV, print `src/cv.html` to A4 without browser headers or footers and replace `src/Nethmi-Shwetha.pdf`.
+- For changes to the coursework summaries, run `node build.mjs --html-only`, print the corresponding report in `dist/reports/` to A4 without browser headers or footers and save the matching PDF in `src/reports/`.
+- After changing the simulation or the annual report layout, run `node export-energy.mjs`. This optional authoring command uses local Chromium. The CHROMIUM environment variable can specify its executable.
+- Run the normal build and checks again after changing documents. Tests cover local references, unique IDs, headings, the archive, the CV, report pages, PDF links, CSV totals, 1,460 daily records, chart values and 303 WebAssembly calculations.
+
+## Publishing
+
+The `main` branch stores the source and generated files. The repository uses the built-in GitHub Pages workflow with the root of `gh-pages` as its source. That branch contains the contents of `dist/`, including the custom domain in `CNAME` and the empty `.nojekyll` file.
+
+Build and check the site, review changes, commit the edited source and `dist/` together and push `main`. Fetch and inspect the deployment branch before publishing. From a clean checkout of the reviewed commit, the following publishes the exact static tree while keeping deployment history.
+
+```sh
+set -e
+git fetch origin gh-pages
+git diff --stat origin/gh-pages HEAD:dist
+test "$(git show origin/gh-pages:CNAME)" = "see.dhanuja.me"
+test "$(git show HEAD:dist/CNAME)" = "see.dhanuja.me"
+release=$(git commit-tree HEAD:dist -p origin/gh-pages -m "Publish portfolio")
+git push origin "$release":refs/heads/gh-pages
+```
+
+Review the Pages run in Actions and check the live home, reports, gallery and journal after deployment.

@@ -1,24 +1,61 @@
 import assert from 'node:assert/strict'
-import {readFileSync,existsSync,statSync} from 'node:fs'
+import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
+import {dirname,join,resolve} from 'node:path'
+import {pages} from '../src/views/pages.mjs'
+import {layout} from '../src/views/layout.mjs'
+import {articles,gallery,training} from '../src/content/journal.mjs'
 process.chdir(fileURLToPath(new URL('..',import.meta.url)))
 const html=readFileSync('dist/index.html','utf8')
-for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
- if(url.startsWith('https://')||url.startsWith('data:'))continue
- assert(url.startsWith('#')?html.includes('id="'+url.slice(1)+'"'):existsSync('dist/'+url),url)
+const documents=readdirSync('dist',{recursive:true}).filter(path=>path.endsWith('.html'))
+for(const page of pages){
+ const markup=readFileSync('dist/'+page.file+'.html','utf8')
+ assert.equal(markup,layout(page),page.file+' needs a rebuild')
+ assert(markup.includes('id="directory"') && markup.includes('id="contact"'),page.file+' global navigation')
 }
-assert(html.includes('<style>')&&html.includes('<script>'))
+for(const asset of ['scripts/app.js','scripts/reader.js','styles/style.css']){
+ assert(readFileSync('dist/'+asset.split('/')[1]).equals(readFileSync('src/'+asset)),asset+' needs a rebuild')
+}
+assert.equal(articles.length,4)
+assert.equal(gallery.length,8)
+assert.equal(training.length,4)
+const redirects=JSON.parse(html.match(/const map=(\{.+?\}),key=location/)[1])
+for(const old of ['about','archive','credentials','energy','interests','projects','reports','sample','skills','writing']){
+ const [route,anchor]=redirects[old].split('#')
+ assert(documents.includes(route),'missing route '+route)
+ if(anchor)assert(readFileSync('dist/'+route,'utf8').includes('id="'+anchor+'"'),'missing target '+anchor)
+}
+let count=0
+for(const path of documents){
+ const page=readFileSync('dist/'+path,'utf8')
+ assert.equal(page.match(/<h1[ >]/g)?.length,1,path+' h1')
+ const ids=Array.from(page.matchAll(/\sid="([^"]+)"/g),m=>m[1])
+ assert.equal(new Set(ids).size,ids.length,path+' duplicate IDs')
+ for(const [,url] of page.matchAll(/(?:href|src)="([^"]+)"/g)){
+  if(url.startsWith('https://')||url.startsWith('data:'))continue
+  const [address,hash]=url.split('#')
+  const local=address?join(dirname(path),address.split('?')[0]):path
+  const file='dist/'+local
+  assert(existsSync(file),path+' missing '+url)
+  if(hash){
+   const dest=readFileSync(file,'utf8')
+   assert(dest.includes('id="'+hash+'"')||(local==='gallery.html'&&dest.includes('media/'+hash+'.webp')),path+' '+url)
+  }
+  count++
+ }
+}
+console.log(documents.length,'HTML documents and',count,'internal references passed')
+const js=readFileSync('dist/app.js','utf8')
 assert(readFileSync('dist/Nethmi-Shwetha.pdf').toString('ascii',0,5)==='%PDF-')
-const bytes=html.match(/new Uint8Array\(\[([\d,\s]+)\]/)[1].split(',').map(Number)
+const bytes=js.match(/new Uint8Array\(\[([\d,\s]+)\]/)[1].split(',').map(Number)
 const {instance}=await WebAssembly.instantiate(Uint8Array.from(bytes))
 for(let x=50;x<=150;x++)for(const y of [92,262,46])assert.equal(instance.exports.mul(x,y),x*y)
-const size=Buffer.byteLength(html)+statSync('dist/media/portrait.webp').size
-console.log('Links, assets and 303 WebAssembly cases passed. Initial bytes:',size)
+const size=Buffer.byteLength(html)+Buffer.byteLength(js)+statSync("dist/style.css").size+statSync('dist/media/portrait.webp').size
+console.log('Links, assets and 303 WebAssembly cases passed. Home HTML, scripts, CSS and portrait in bytes:',size)
 
 import {reports} from '../src/content/reports.mjs'
 import {render} from '../src/reports/render.mjs'
-import {resolve} from 'node:path'
-assert.equal(html.match(/<li value="/g).length,22)
+assert.equal(readFileSync("dist/writing.html","utf8").match(/<li value="/g).length,22)
 assert.equal(reports.length,3)
 for(const [i,report] of reports.entries()){
  const page=readFileSync('dist/reports/'+report.id+'.html','utf8')
@@ -28,7 +65,7 @@ for(const [i,report] of reports.entries()){
    const [path,hash]=link.split('#')
    const file=resolve('dist/reports',path)
    assert(existsSync(file),file)
-   if(hash)assert(html.includes('id="'+hash+'"'))
+   if(hash)assert(readFileSync(file,"utf8").includes('id="'+hash+'"'))
    if(file.endsWith('.pdf'))assert(readFileSync(file).toString('ascii',0,5)==='%PDF-')
  }
 }
