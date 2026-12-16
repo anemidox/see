@@ -30,14 +30,13 @@ Refresh the browser. The build inlines CSS and JS, copies the portrait and PDF, 
 
 https://anemidox.github.io/see/
 
-GitHub runs its built-in Pages workflow when gh-pages changes. After editing, run these commands from main.
+GitHub runs its built-in Pages workflow when gh-pages changes. The main branch contains the editable source. The deployment branch includes a separately configured custom domain. Preserve its CNAME and review remote changes before publishing. Never force push over remote changes.
 
     node build.mjs
     node tests/check.mjs
     git add src dist
     git commit -m "Update portfolio"
     git push origin main
-    git subtree push --prefix dist origin gh-pages
 
 Check https://github.com/anemidox/see/actions for deployment progress.
 
@@ -49,4 +48,9 @@ For a new or revised report, run `node build.mjs --html-only`, open its HTML in 
 
 ## Sample explorer
 
-The standalone src/explorer folder contains a deterministic demo of 365 days of synthetic energy readings. There are four metrics per day. Filters, questions and CSV export run locally. No real experimental records are represented. The preview shows the first week and is checked against the generated data by tests/check.mjs.
+The standalone src/explorer folder contains 365 days of simulated energy readings for each of four fictional buildings. Four metrics per building per day give 5,840 values. The table shows seven rows per page. Filters, questions and CSV export run locally. No real experimental records are represented. The preview shows the first week and is checked against the generated data by tests/check.mjs.
+
+
+## Navigation
+
+The site opens one section at a time. Direct links such as `#reports`, `#archive`, `#interests` and `#sample` work with browser history. The bottom bar is available on phones and tablets. Open More, use the search icon, or press Ctrl/Command + K to find any section, report or CV. Escape closes the menu. Without JavaScript the main portfolio displays all sections as a document.

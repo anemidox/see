@@ -18,6 +18,27 @@ h1+p{font:24px/1.36 Georgia,serif}
 h2{font:28px Georgia,serif;margin:32px 0 6px}
 p{margin:0 0 18px}h1+p{margin-top:18px}
 footer{border-top:1px solid #bdcec1;margin-top:32px;padding-top:22px}
+@media screen{
+main{padding-top:0}
+nav{position:sticky;top:0;background:#f7faf5;border-bottom:1px solid #ccdbd3;padding-block:10px}
+nav a,footer a{display:inline-flex;align-items:center;padding-inline:15px;min-height:44px;border:1px solid #9db4a5;border-radius:30px;text-decoration:none;font:600 .92rem Arial}
+nav a[download]{background:#174633;color:white;border-color:transparent}
+nav a:hover,footer a:hover{background:#d5ff95;color:#153d32}
+small{margin-top:32px}
+aside>div{flex:1}
+:focus-visible{outline:3px solid #30977e;outline-offset:3px}
+}
+@media screen and (max-width:600px){
+main{padding-inline:5%}
+body{font-size:1rem;line-height:1.5}
+nav,footer{gap:6px}
+small{font-size:.77rem;letter-spacing:1.4px}
+h1{font-size:clamp(2rem,9vw,3rem)}
+h1+p{font-size:1.25rem}
+aside{font-size:.88rem}
+nav a,footer a{font-size:.85rem;padding-inline:12px}
+h2{font-size:1.45rem;margin-top:20px}
+}
 @page{size:A4;margin:20mm}
 @media print{nav,footer{display:none}body{font-size:11pt;background:white}main{padding:0}small{margin-top:0}h1{font-size:32pt}h1+p{font-size:15pt}h2{font-size:16pt;margin-top:16px}}
 </style>

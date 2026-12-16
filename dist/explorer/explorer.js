@@ -12,7 +12,27 @@ const year=Array.from({length:365},(_,i)=>{
   const use=round(14+random()*10)
   return [date,solar,use,round(solar-use),sun]
 })
-let rows,column,unit,url
+// All buildings share the same synthetic weather series.
+const buildings=[year,...[[2.1,1.65,.55],[3,3.2,.85],[2.5,2.4,.32]].map(([capacity,demand,weekend])=>
+  year.map(([date,generation,usage,,sun])=>{
+    const closed=[0,6].includes(new Date(date).getUTCDay())
+    const solar=round(generation*capacity)
+    const use=round(usage*demand*(closed?weekend:1))
+    return [date,solar,use,round(solar-use),sun]
+  })
+)]
+let rows,column,unit,url,page=0
+const size=7
+const views=[el('plot'),records,el('quiz')]
+const tabs=[...document.querySelectorAll('.modes button')]
+function view(index){
+  views.forEach((area,i)=>{
+    area.hidden=i!==index
+    tabs[i].setAttribute('aria-pressed',String(i===index))
+  })
+  table()
+}
+tabs.forEach((button,i)=>button.onclick=()=>view(i))
 const paths=document.querySelectorAll('path'),lines=document.querySelectorAll('line')
 function inspect(){
   const i=+day.value
@@ -24,8 +44,12 @@ function inspect(){
   day.setAttribute('aria-valuetext',label)
 }
 function table(){
-  if(!records.open)return
-  document.querySelector('tbody').innerHTML=rows.map(row=>'<tr>'+row.map((v,i)=>'<td>'+(i?v.toFixed(1):v)+'</td>').join('')+'</tr>').join('')
+  if(records.hidden)return
+  const pages=Math.ceil(rows.length/size)
+  el('pages').textContent=(page+1)+' / '+pages
+  el('next').disabled=page+1===pages
+  el('prev').disabled=page===0
+  document.querySelector('tbody').innerHTML=rows.slice(page*size,(page+1)*size).map(row=>'<tr>'+row.map((v,i)=>'<td>'+(i?v.toFixed(1):v)+'</td>').join('')+'</tr>').join('')
 }
 function draw(){
   column=metric.selectedIndex+1
@@ -47,22 +71,26 @@ function draw(){
   inspect()
 }
 function period(){
-  rows=year.filter(r=>!+month.value||+r[0].slice(5,7)===+month.value)
+  page=0
+  const selected=el('building')
+  rows=buildings[selected.selectedIndex].filter(r=>!+month.value||+r[0].slice(5,7)===+month.value)
   day.max=rows.length-1
   day.value=0
   draw()
   table()
   questions()
   if(url)URL.revokeObjectURL(url)
-  const csv='date,solar_kWh,use_kWh,net_kWh,sunshine_hours\r\n'+rows.map(row=>row.join(',')).join('\r\n')
+  const csv='simulated_building,date,solar_kWh,use_kWh,net_kWh,sunshine_hours\r\n'+rows.map(row=>selected.value+','+row.join(',')).join('\r\n')
   url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
   el('csv').href=url
-  el('csv').download='simulated-energy-'+rows[0][0]+'.csv'
+  el('csv').download='simulated-energy-'+selected.value.toLowerCase()+'-'+rows[0][0]+'.csv'
 }
-month.onchange=period
+el('building').onchange=month.onchange=period
 metric.onchange=draw
 day.oninput=inspect
-records.ontoggle=table
+el('prev').onclick=()=>{page--;table()}
+el('next').onclick=()=>{page++;table()}
+view(0)
 period()
 el('panel').hidden=false
 
@@ -83,5 +111,5 @@ function questions(){
   el('surplus').textContent=count+' of '+rows.length+' days ('+Math.round(count/rows.length*100)+'%) had a positive energy balance.'
   el('balance').textContent=net.toFixed(1)+' kWh. This is the sum of all daily differences between generation and use in this period.'
   el('sunny').textContent=(brightest.some(r=>best.includes(r))?'Yes. ':'No. ')+brightest.map(r=>r[0]+' had '+sun+' hours of sunshine and generated '+r[1]+' kWh.').join(' ')+' The simulated output per hour varies by day.'
-  el('quiz').hidden=false
+
 }

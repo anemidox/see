@@ -36,13 +36,17 @@ console.log('22 post titles and all report pages, links and PDFs passed')
 
 import {runInNewContext} from 'node:vm'
 const explorer=readFileSync('dist/explorer/explorer.js','utf8')
-const dataset=runInNewContext(explorer.slice(explorer.indexOf('let seed'),explorer.indexOf('let rows'))+';year')
+const buildings=runInNewContext(explorer.slice(explorer.indexOf('let seed'),explorer.indexOf('let rows'))+';buildings')
+assert.equal(buildings.length,4)
+for(const dataset of buildings){
 assert.equal(dataset.length,365)
 for(const [i,[date,solar,use,net,sun]] of dataset.entries()){
  assert.equal(date,new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10))
  assert.equal(Math.round((solar-use)*10),Math.round(net*10))
  assert(sun>0&&sun<24)
 }
+}
+const dataset=buildings[0]
 const preview=[...html.matchAll(/<div style="height:\d+%">([\d.]+)<\/div>/g)].map(m=>Number(m[1]))
 assert.deepEqual(preview,Array.from(dataset.slice(0,7),row=>row[1]))
-console.log('All 365 simulated days and preview chart values passed')
+console.log('All 1,460 simulated building days and preview chart values passed')
