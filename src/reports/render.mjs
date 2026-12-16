@@ -3,7 +3,7 @@ export function render(report, next) {
   return `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} — Nethmi Shwetha</title>
-<meta property="og:image" content="https://anemidox.github.io/see/media/nethmi-shwetha.jpg">
+<meta property="og:image" content="https://see.dhanuja.me/media/nethmi-shwetha.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#102d28;background:#f7faf5;font:17px/1.58 Arial,sans-serif}
@@ -18,6 +18,10 @@ h1+p{font:24px/1.36 Georgia,serif}
 h2{font:28px Georgia,serif;margin:32px 0 6px}
 p{margin:0 0 18px}h1+p{margin-top:18px}
 footer{border-top:1px solid #bdcec1;margin-top:32px;padding-top:22px}
+figure{margin:22px 0 0;position:relative}
+figure img{width:100%;height:clamp(155px,24vw,280px);object-fit:cover;display:block;border-radius:18px}
+figcaption{position:absolute;bottom:10px;right:10px;color:white;background:#0a211dce;border-radius:12px;padding:3px 10px;font-size:.8rem}
+nav{z-index:1}
 @media screen{
 main{padding-top:0}
 nav{position:sticky;top:0;background:#f7faf5;border-bottom:1px solid #ccdbd3;padding-block:10px}
@@ -40,11 +44,12 @@ nav a,footer a{font-size:.85rem;padding-inline:12px}
 h2{font-size:1.45rem;margin-top:20px}
 }
 @page{size:A4;margin:20mm}
-@media print{nav,footer{display:none}body{font-size:11pt;background:white}main{padding:0}small{margin-top:0}h1{font-size:32pt}h1+p{font-size:15pt}h2{font-size:16pt;margin-top:16px}}
+@media print{figure,nav,footer{display:none}body{font-size:11pt;background:white}main{padding:0}small{margin-top:0}h1{font-size:32pt}h1+p{font-size:15pt}h2{font-size:16pt;margin-top:16px}}
 </style>
 <main><nav><a href="../index.html#reports">All reports</a><a download href="${id}.pdf">Download PDF</a></nav>
 <small>${area} · Practical summary</small><h1>${title}</h1><p>${intro}</p>
 <aside><img src="../media/portrait.webp" alt=""><div>Based on <a href="https://www.linkedin.com/in/nethmi-shwetha-b63365310/recent-activity/all/">Nethmi Shwetha’s LinkedIn post</a><br>Portfolio summary of undergraduate coursework</div></aside>
+<figure><img src="../media/${id}.webp" alt=""><figcaption>AI illustration</figcaption></figure>
 ${sections.map(([heading,body])=>`<h2>${heading}</h2><p>${body}</p>`).join('\n')}
 <footer><a href="../index.html#projects">Lab work</a><a href="${next.id}.html">Next · ${next.area}</a></footer></main></html>`
 }

@@ -58,7 +58,7 @@ filterPosts()
 const panels=[...document.querySelectorAll('main>section')]
 const names={
   home:'Home',about:'About & experience',interests:'Research interests',projects:'Lab work',
-  reports:'Reports',writing:'Science writing',archive:'Post archive',sample:'Solar data demo',
+  reports:'Lab reports',energy:'Solar reports',writing:'Science writing',archive:'Post archive',sample:'Solar data demo',
   credentials:'Training',skills:'Skills & languages',contact:'Contact'
 }
 const shortcuts={about:'education internship banking',projects:'chromatography practical lab work',
@@ -77,6 +77,10 @@ function addResult(label,url,keywords=''){
 for(const panel of panels)addResult(names[panel.id],'#'+panel.id,shortcuts[panel.id])
 for(const card of document.querySelectorAll('.reports article')){
   addResult(card.querySelector('h3').textContent,card.querySelector('a').getAttribute('href'),card.querySelector('small').textContent)
+}
+for(const card of document.querySelectorAll('.annual article')){
+  const link=card.querySelector('a')
+  addResult(link.textContent+' · simulated data',link.getAttribute('href'),'annual solar energy CSV PDF')
 }
 addResult('Download CV','Nethmi-Shwetha.pdf','resume')
 matches.lastChild.download=''
@@ -117,7 +121,7 @@ document.addEventListener('keydown',e=>{
 function route(focus){
   const active=panels.find(s=>'#'+s.id===location.hash)||panels[0]
   for(const panel of panels)panel.hidden=panel!==active
-  const key=active.id==='archive'?'writing':active.id
+  const key=({archive:'writing',energy:'reports'})[active.id]||active.id
   for(const a of document.querySelectorAll('nav a,#matches a')){
     if(a.hash==='#'+(a.closest('nav')?key:active.id))a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')

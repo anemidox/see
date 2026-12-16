@@ -24,4 +24,17 @@ reports.forEach((report,index)=>{
 })
 
 mkdirSync('dist/explorer',{recursive:true})
-for(const file of ['index.html','explorer.js'])copyFileSync('src/explorer/'+file,'dist/explorer/'+file)
+for(const file of ['index.html','explorer.js','data.js'])copyFileSync('src/explorer/'+file,'dist/explorer/'+file)
+
+import {scenarios,energyReport} from './src/reports/energy.mjs'
+writeFileSync('dist/CNAME','see.dhanuja.me')
+writeFileSync('dist/.nojekyll','')
+for(const id of [...reports.map(r=>r.id),'solar']){
+  copyFileSync('src/media/'+id+'.webp','dist/media/'+id+'.webp')
+}
+for(const scenario of scenarios){
+  const base='dist/reports/'+scenario.id
+  writeFileSync(base+'.html',energyReport(scenario))
+  writeFileSync(base+'.csv',scenario.csv)
+  if(!process.argv.includes('--html-only'))copyFileSync('src/reports/'+scenario.id+'.pdf',base+'.pdf')
+}

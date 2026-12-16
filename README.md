@@ -28,7 +28,7 @@ Refresh the browser. The build inlines CSS and JS, copies the portrait and PDF, 
 
 ## GitHub Pages
 
-https://anemidox.github.io/see/
+https://see.dhanuja.me/
 
 GitHub runs its built-in Pages workflow when gh-pages changes. The main branch contains the editable source. The deployment branch includes a separately configured custom domain. Preserve its CNAME and review remote changes before publishing. Never force push over remote changes.
 
@@ -54,3 +54,9 @@ The standalone src/explorer folder contains 365 days of simulated energy reading
 ## Navigation
 
 The site opens one section at a time. Direct links such as `#reports`, `#archive`, `#interests` and `#sample` work with browser history. The bottom bar is available on phones and tablets. Open More, use the search icon, or press Ctrl/Command + K to find any section, report or CV. Escape closes the menu. Without JavaScript the main portfolio displays all sections as a document.
+
+## Annual reports and cover art
+
+The energy explorer and annual report generator share src/explorer/data.js. The four fictional building profiles are demonstrations, separate from the three coursework summaries. The report illustrations and solar panel image are AI-generated. The profile photo was supplied for the portfolio.
+
+Run `node export-energy.mjs` after changing the simulation or annual report layout. This optional authoring step uses a local Chromium executable (override with CHROMIUM). Follow with `node build.mjs` and `node tests/check.mjs`. Normal builds reuse the checked-in PDFs. No browser installation is required on the host.

@@ -34,9 +34,8 @@ for(const [i,report] of reports.entries()){
 }
 console.log('22 post titles and all report pages, links and PDFs passed')
 
-import {runInNewContext} from 'node:vm'
-const explorer=readFileSync('dist/explorer/explorer.js','utf8')
-const buildings=runInNewContext(explorer.slice(explorer.indexOf('let seed'),explorer.indexOf('let rows'))+';buildings')
+import energyData from '../src/explorer/data.js'
+const buildings=energyData()
 assert.equal(buildings.length,4)
 for(const dataset of buildings){
 assert.equal(dataset.length,365)
@@ -50,3 +49,25 @@ const dataset=buildings[0]
 const preview=[...html.matchAll(/<div style="height:\d+%">([\d.]+)<\/div>/g)].map(m=>Number(m[1]))
 assert.deepEqual(preview,Array.from(dataset.slice(0,7),row=>row[1]))
 console.log('All 1,460 simulated building days and preview chart values passed')
+
+import {scenarios,energyReport} from '../src/reports/energy.mjs'
+assert.equal(readFileSync('dist/CNAME','utf8').trim(),'see.dhanuja.me')
+for(const scenario of scenarios){
+  const base='dist/reports/'+scenario.id
+  assert.equal(readFileSync(base+'.html','utf8'),energyReport(scenario))
+  const csv=readFileSync(base+'.csv','utf8')
+  assert.equal(csv,scenario.csv)
+  assert.equal(csv.split('\r\n').length,13)
+  const pdf=readFileSync(base+'.pdf').toString('latin1')
+  assert(pdf.startsWith('%PDF-')&&!pdf.includes('file://'))
+  assert.equal(pdf.match(/\/Type \/Page\b/g).length,1)
+  for(let month=1;month<=12;month++){
+    assert(pdf.includes('https://see.dhanuja.me/explorer/index.html?building='+scenario.id+'&month='+month+')'))
+    const rows=scenario.rows.filter(row=>Number(row[0].slice(5,7))===month)
+    for(const i of [1,2,3]){
+      const total=rows.reduce((sum,r)=>sum+Math.round(10*r[i]),0)/10
+      assert.equal(total,scenario.monthly[month-1][i])
+    }
+  }
+}
+console.log('4 annual reports, 48 PDF links and monthly CSV totals passed')

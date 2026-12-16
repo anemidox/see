@@ -1,0 +1,13 @@
+simulated_building,month,solar_kWh,use_kWh,net_kWh
+Workshop,Jan,1952.1,1879.9,72.2
+Workshop,Feb,1946.7,1606.4,340.3
+Workshop,Mar,2183.1,1788.9,394.2
+Workshop,Apr,2429.1,1827,602.1
+Workshop,May,2256.6,1836.6,420
+Workshop,Jun,1958.4,1689.8,268.6
+Workshop,Jul,1714.2,1894.8,-180.6
+Workshop,Aug,1517.7,1897.4,-379.7
+Workshop,Sep,1285.2,1713.9,-428.7
+Workshop,Oct,1386.9,1781.8,-394.9
+Workshop,Nov,1528.2,1776.8,-248.6
+Workshop,Dec,1738.2,1780.5,-42.3
