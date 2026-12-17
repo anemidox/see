@@ -32,34 +32,43 @@ export function energyReport(s){
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${label} · Simulated solar energy report</title>
 <meta name="description" content="2025 solar generation and demand for a fictional ${id}. Interactive monthly readings, annual balance and downloadable sample data.">
+<link rel="stylesheet" href="../fonts/type.css" media="screen">
+<meta name="theme-color" content="#101932">
 <style>
 *{box-sizing:border-box}
-body{font:1rem/1.55 Arial,sans-serif;color:#133e34;background:#f7faf5;margin:auto;padding:0 5vw 48px;max-width:980px}
+body{font:1rem/1.55 "DM Sans",Arial,sans-serif;color:#152141;background:#f8f9fe;margin:auto;padding:0 5vw 48px;max-width:980px}
 nav,footer{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-nav{position:sticky;top:0;background:#f7faf5;padding:12px 0;border-bottom:1px solid #bfd1c6;z-index:1}
-a{color:#134d41;font-weight:bold;text-underline-offset:4px}
-nav a,footer a{font-size:.9rem;display:inline-flex;align-items:center;border:1px solid #9bbcae;border-radius:30px;padding:0 16px;min-height:44px;text-decoration:none}
-nav a:last-child,footer a:first-child{background:#154b39;color:white}
+nav{position:sticky;top:0;background:#f8f9fe;padding:12px 0;border-bottom:1px solid #dbe0ee;z-index:1}
+a{color:#5346ab;font-weight:bold;text-underline-offset:4px}
+nav a,footer a{font-size:.9rem;display:inline-flex;align-items:center;border:1px solid #b5c1df;border-radius:30px;padding:0 16px;min-height:44px;text-decoration:none}
+nav a:last-child,footer a:first-child{background:#101932;color:white}
 small{display:block;text-transform:uppercase;letter-spacing:1.6px;font-weight:bold;margin:32px 0 12px}
-h1,h2{font:clamp(2.35rem,6vw,4rem)/1 Georgia,serif;letter-spacing:-.035em;margin:14px 0}
+h1,h2{font:clamp(2.35rem,6vw,4rem)/1 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:14px 0}
 h2{font-size:1.65rem;margin-top:28px}
 p{margin:10px 0 16px}
-.stats{background:#103d32;color:white;border-radius:18px;padding:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-b{display:block;color:#d7faac;font:clamp(1.25rem,3vw,2rem) Georgia}
+.stats{background:#101932;color:white;border-radius:18px;padding:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+b{display:block;color:#7be9d6;font:clamp(1.25rem,3vw,2rem) Newsreader,Georgia,serif}
 table{width:100%;font-size:.95rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
-th,td{padding:10px 0;text-align:right;border-bottom:1px solid #ccdbd0}
+th,td{padding:10px 0;text-align:right;border-bottom:1px solid #dbe0ee}
 th:first-child{text-align:left}
-td:last-child{width:28%;background:linear-gradient(90deg,transparent 49.6%,#b9cbba 49.6% 50.4%,transparent 50.4%)}
-span{display:block;height:10px;border-radius:3px;background:#288260;margin-left:50%}
+td:last-child{width:28%;background:linear-gradient(90deg,transparent 49.6%,#b5c1df 49.6% 50.4%,transparent 50.4%)}
+span{display:block;height:10px;border-radius:3px;background:#157a73;margin-left:50%}
 .negative{background:#b45b31}
 footer{margin-top:24px}
 @media(max-width:600px){table{font-size:.84rem}td:last-child{width:14%}.stats{font-size:.875rem;padding:14px}.stats div:last-child{flex-basis:100%}nav a,footer a{font-size:.84rem;padding:0 10px}}
 @page{size:A4;margin:15mm}
 @media print{body{padding:0;background:white;font-size:10pt}nav,footer{display:none}table{font-size:10pt}td,th{padding:4px 0}h1{font-size:28pt}h2{font-size:16pt}small{margin-top:0}.stats,span,td{print-color-adjust:exact}b{font-size:18pt}}
-@media screen{html{scroll-padding-top:78px}body{padding-bottom:52px}.reading{height:3px;position:fixed;top:0;left:0;background:#69c394;z-index:4;width:0}.backtop{position:fixed;right:18px;bottom:16px;display:grid;place-items:center;height:44px;padding:0 14px;border-radius:24px;color:white;background:#104838;text-decoration:none;font:bold 14px Arial}.backtop[hidden]{display:none}}
+@media screen{html{scroll-padding-top:78px}body{padding-bottom:52px}.reading{height:3px;position:fixed;top:0;left:0;background:#7464db;z-index:4;width:0}.backtop{position:fixed;right:18px;bottom:16px;display:grid;place-items:center;height:44px;padding:0 14px;border-radius:24px;color:white;background:#152141;text-decoration:none;font:bold 14px "DM Sans",Arial,sans-serif}.backtop[hidden]{display:none}}
 @media print{.backtop,.reading{display:none}}
+@media screen{
+nav a,footer a{font-weight:600}
+nav a:focus-visible,footer a:focus-visible{outline:3px solid #7464db;outline-offset:2px}
+nav a:hover,footer a:hover{background:#e6eafb;color:#152141}
+.backtop:hover{background:#5346ab}
+}
+@media screen and (max-width:375px){nav a{font-size:.78rem;padding-inline:9px}}
 </style><script defer src="../reader.js"></script>
-<nav><a href="../reports.html#energy">Sample reports</a><a href="${id}.pdf" download>Download PDF</a></nav>
+<nav><a href="../reports.html#energy">← Sample reports</a><a href="${id}.pdf" download>Download PDF</a></nav>
 <main><small>Simulated data · 2025</small>
 <h1>${label} solar report</h1><p>${question}</p>
 <div class="stats"><div>Solar generation<b>${fmt(total(rows,1))} kWh</b></div><div>Electricity use<b>${fmt(total(rows,2))} kWh</b></div><div>Annual balance<b>${fmt(total(rows,3))} kWh</b></div></div>

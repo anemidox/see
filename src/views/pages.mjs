@@ -12,13 +12,13 @@ const heading=(eyebrow,title,link='')=>`<div class="heading"><div><small>${eyebr
 const lead=(eyebrow,title,desc,links='')=>`<div class="lead"><div class="wrap"><small>${eyebrow}</small><h1>${title}</h1><p>${desc}</p>${links}</div></div>`
 const jumps=items=>`<div class="jumps">${items.map(([text,id])=>`<a href="#${id}">${text}</a>`).join('')}</div>`
 const next=(caption,url)=>`<div class="next"><div class="wrap flex"><small>Explore next</small><a href="${url}">${caption} ${icon('next')}</a></div></div>`
-const stats=[['lab','3','Lab practicals','research.html#projects'],['book','22','Science posts','writing.html#archive'],['docs','7','Reports','reports.html'],['badge','4','Workshops & training','training.html']]
+const stats=[['lab','3','Lab practicals','research.html#projects'],['book','22','PCR posts','writing.html#archive'],['docs','7','Reports','reports.html'],['badge','4','Training','training.html']]
 const hero=`<section id="home"><div class="wrap hero">
 <div class="intro"><small>BBST (Hons) · Year 2</small>
-<h1>Nethmi <br><i>Shwetha.</i></h1>
+<h1>Nethmi <br><i>Shwetha<span>.</span></i></h1>
 <h2>Industrial Biosystems Technology</h2>
 <p>I study at the University of Sri Jayewardenepura and write about molecular biology, analytical chemistry and renewable energy.</p>
-<div class="actions"><a class="button" href="research.html">Explore my work</a><a class="button outline" href="reports.html">View reports</a></div></div>
+<div class="actions"><a class="button" href="research.html">Explore my work ${icon("arrow")}</a><a class="button outline" href="reports.html">${icon("docs")} View reports</a></div></div>
 ${read('portrait')}</div></section>
 <div class="wrap stats">${stats.map(([svg,n,label,href])=>`<a href="${href}">${icon(svg)}<b>${n}</b><span>${label}</span></a>`).join('')}</div>`
 const labCards=`<div class="cards">${reports.map(r=>`<article class="card"><div class="cover">${picture(r.id)}</div><div class="copy">
@@ -33,14 +33,14 @@ const homeWriting=section('journal',heading('Science writing','From my <i>notebo
 const strip=section('visuals',heading('Illustrated gallery','Science in <i>pictures.</i>',path('Open gallery','gallery.html'))+`<div class="strip">${[1,3,6,2].map(i=>`<a href="gallery.html#${gallery[i][0]}">${picture(gallery[i][0],gallery[i][1])}</a>`).join('')}</div><p class="note">AI illustrations inspired by the topics in this portfolio.</p>`)
 const home=hero+homeAbout+featured+homeWriting+section('demo',read('sample'),'dark')+trainingBlock+strip
 
-const about=lead('About me','Banking & <i>biosystems.</i>','I’m Nethmi Shwetha, a second-year undergraduate in Sri Lanka. I’m interested in scientific research, laboratory innovation and the practical side of bringing new ideas to industry.',jumps([['Education & work','experience'],['Skills & languages','skills'],['Career interests','goals']]))+
+const about=lead('About me','Banking & <i>biosystems.</i>','I’m Nethmi Shwetha, a second-year undergraduate in Sri Lanka. I’m interested in scientific research, laboratory innovation and the practical side of bringing new ideas to industry.',jumps([['Experience','experience'],['Skills','skills'],['Career goals','goals']]))+
 section('experience',`<div class="split profile"><div>${picture('portrait','Nethmi Shwetha',true)}<div class="actions">${pdfLink('Nethmi-Shwetha.pdf','View my CV')}${path('LinkedIn',profile)}</div></div>
 <div><small>Education & experience</small><h2>My <i>path.</i></h2>
 <div class="timeline"><div class="event"><span>Year 2</span><div><h3>BBST (Hons) in Industrial Biosystems Technology</h3><p>University of Sri Jayewardenepura · Sri Lanka</p><p>Department of Biosystems Technology, Faculty of Technology</p></div></div>
 <div class="event"><span>Oct 2024 – Mar 2025</span><div><h3>Trainee Banking Assistant</h3><p>Regional Development Bank · Ratnapura District</p><p>During this six-month internship I helped customers with savings account enquiries, processed transactions and maintained account records and documentation.</p></div></div></div>
 </div></div>`)+section('skills',read('skills'),'mist')+section('goals',`<div class="story"><div><small>Career interests</small><h2>What comes <i>next?</i></h2></div><div><p>I want to explore how laboratories and industry can work together on sustainable technology. I’m particularly interested in opportunities that combine careful analysis, clear communication and customer service.</p>${path('Get in touch','#contact')}</div></div>`)+next('Research & lab work','research.html')
 
-const research=lead('Research & coursework','Questions from the <i>lab.</i>','Explore three undergraduate practicals, the topics I’m studying and a separate interactive example built with simulated data.',jumps([['Lab work','projects'],['Research interests','interests'],['Data explorer','sample']]))+
+const research=lead('Research & coursework','Questions from the <i>lab.</i>','Explore three undergraduate practicals, the topics I’m studying and a separate interactive example built with simulated data.',jumps([['Lab work','projects'],['Interests','interests'],['Data explorer','sample']]))+
 section('projects',read('lab'))+section('interests',read('themes'),'dark')+section('sample',read('sample'),'mist')+next('Reports & downloads','reports.html')
 
 const annual=`<div class="annual-intro"><div>${picture('solar','Solar panels overlooking palm trees')}<span>AI illustration</span></div><div><h3>A year of rooftop solar</h3><p>Explore daily readings for four fictional buildings in 2025. Each worked example includes monthly totals and a CSV. All readings are simulated and separate from my coursework.</p><a href="explorer/index.html" class="button">Explore the dataset</a></div></div>

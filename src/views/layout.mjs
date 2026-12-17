@@ -3,6 +3,7 @@ import {scenarios} from '../reports/energy.mjs'
 import {reports} from '../content/reports.mjs'
 
 const symbols={
+  arrow:'M4 12h16m-6-6 6 6-6 6',
   menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5L19 19M5 19L19 5',
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
   home:'M3 10 12 3l9 7v10H15v-7H9v7H3Z',
@@ -21,7 +22,8 @@ export const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="21" 
 export const profile='https://www.linkedin.com/in/nethmi-shwetha-b63365310/'
 export const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 export const picture=(id,alt='',priority=false)=>`<img src="media/${id}.webp" alt="${esc(alt)}" width="${id==='portrait'?400:id==='solar'?600:762}" height="${id==='portrait'?400:id==='solar'?397:506}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
-export const logo=`<a class="logo" href="index.html" aria-label="Nethmi Shwetha home"><svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M17 32Q17 11 2 9Q1 24 14 24L15 32M18 21Q16 4 34 2Q34 19 21 19L19 29Z"/></svg>Nethmi.</a>`
+const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" fill="none" stroke-linecap="round"><g transform="rotate(35 20 20)"><path stroke="#b2a6fe" stroke-width="3.3" d="M10 2c0 18 20 18 20 36"/><path stroke="#6ae3d3" stroke-width="3.3" d="M30 2c0 18-20 18-20 36"/><path stroke="#6ae3d3" stroke-width="2" d="M11 6h18m-15 6h12m-12 16h12m-15 6h18"/></g></svg>'
+export const logo=`<a class="logo" href="index.html" aria-label="Nethmi Shwetha home">${mark}<span>Nethmi<b>.</b></span></a>`
 export const pdfLink=(url,label='View PDF')=>`<a class="preview-pdf" href="${url}" data-preview>${label}</a>`
 const routes=[
   ['Home','index.html','home'],['About','about.html','grid'],['Research','research.html','lab'],
@@ -67,13 +69,15 @@ export function layout({file,title,active,description,image='nethmi-shwetha.jpg'
 <html lang="en" id="top"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}"><meta name="theme-color" content="#fbfcf7">
+<meta name="description" content="${esc(description)}"><meta name="theme-color" content="#101932">
 <link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="https://see.dhanuja.me/media/${image}"><meta property="og:url" content="${url}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23123d32'/%3E%3Cpath fill='%23d5ff95' d='M17 32Q17 11 2 9Q1 24 14 24L15 32M18 21Q16 4 34 2Q34 19 21 19L19 29Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/type.css">
 ${file==='index'?`<script>{const map=${JSON.stringify(aliases)},key=location.hash.slice(1);if(Object.hasOwn(map,key))location.replace(map[key])}</script>`:''}
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js"></script>
 <noscript><style>button,.dock,.switch,.tools{display:none!important}.desktop{display:flex;flex-wrap:wrap;order:4;width:100%}.top{position:static}.top .flex{flex-wrap:wrap}.morelink{display:inline}</style></noscript></head>
 <body>${header(active)}<main id="content">${body}</main>${footer}${findDialog}${pdfDialog}</body></html>`
 }

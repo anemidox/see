@@ -2,7 +2,7 @@
 
 [Live portfolio](https://see.dhanuja.me/) · [GitHub Pages deployments](https://github.com/anemidox/see/actions)
 
-This is a static portfolio. The home page introduces the student and highlights her work in a continuous scroll. Dedicated pages let readers jump straight to an article, project, report or gallery entry. The site uses local images, system fonts and browser APIs. No server application, package installation, database or third-party runtime is required.
+This is a static portfolio. The home page introduces the student and highlights her work in a continuous scroll. Dedicated pages let readers jump straight to an article, project, report or gallery entry. The site uses local images, self-hosted fonts and browser APIs. No server application, package installation, database or third-party runtime is required.
 
 ## Run locally
 
@@ -37,7 +37,8 @@ Open [the preview](http://127.0.0.1:8080/) and stop the server with Ctrl+C. If p
 | `src/styles/style.css`, `src/scripts/` | Shared responsive styles, interactions and report reading controls |
 | `src/content/reports.mjs`, `src/reports/` | Coursework summaries, report templates and PDF copies |
 | `src/explorer/` | Simulated readings, charts and the explorer interface |
-| `src/media/` | Supplied profile photo, optimized portrait and AI illustrations |
+| `src/media/` | Supplied profile photo, optimized portrait, decorative SVG and AI illustrations |
+| `src/fonts/` | Latin WOFF2 files for [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Newsreader](https://fonts.google.com/specimen/Newsreader) from Fontsource, with SIL Open Font Licenses |
 | `src/cv.html`, `src/Nethmi-Shwetha.pdf` | CV source and downloadable copy |
 | `dist/` | Generated site for GitHub Pages. Edit the source and rebuild to update it |
 

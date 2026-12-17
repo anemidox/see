@@ -5,12 +5,14 @@ process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 import {pages} from './src/views/pages.mjs'
 import {layout} from './src/views/layout.mjs'
 
+mkdirSync('dist/fonts',{recursive:true})
+for(const file of readdirSync('src/fonts'))copyFileSync('src/fonts/'+file,'dist/fonts/'+file)
 mkdirSync('dist/media',{recursive:true})
 for(const page of pages)writeFileSync('dist/'+page.file+'.html',layout(page))
 copyFileSync('src/styles/style.css','dist/style.css')
 copyFileSync('src/scripts/app.js','dist/app.js')
 copyFileSync('src/Nethmi-Shwetha.pdf','dist/Nethmi-Shwetha.pdf')
-for(const image of readdirSync('src/media').filter(name=>/\.(jpg|webp)$/.test(name))){
+for(const image of readdirSync('src/media').filter(name=>/\.(jpg|webp|svg)$/.test(name))){
   copyFileSync('src/media/'+image,'dist/media/'+image)
 }
 console.log('Built '+pages.length+' portfolio pages')

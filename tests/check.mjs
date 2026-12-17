@@ -50,8 +50,18 @@ assert(readFileSync('dist/Nethmi-Shwetha.pdf').toString('ascii',0,5)==='%PDF-')
 const bytes=js.match(/new Uint8Array\(\[([\d,\s]+)\]/)[1].split(',').map(Number)
 const {instance}=await WebAssembly.instantiate(Uint8Array.from(bytes))
 for(let x=50;x<=150;x++)for(const y of [92,262,46])assert.equal(instance.exports.mul(x,y),x*y)
-const size=Buffer.byteLength(html)+Buffer.byteLength(js)+statSync("dist/style.css").size+statSync('dist/media/portrait.webp').size
-console.log('Links, assets and 303 WebAssembly cases passed. Home HTML, scripts, CSS and portrait in bytes:',size)
+const assets=new Set(['style.css','fonts/type.css','media/portrait.webp'])
+for(const css of ['style.css','fonts/type.css']){
+ for(const [,url] of readFileSync('dist/'+css,'utf8').matchAll(/url\(([^)]+)\)/g)){
+  const asset=join(dirname(css),url)
+  const bytes=readFileSync('dist/'+asset)
+  assert(bytes.equals(readFileSync('src/'+asset)),asset+' needs a rebuild')
+  if(asset.endsWith('.woff2'))assert.equal(bytes.toString('ascii',0,4),'wOF2')
+  assets.add(asset)
+ }
+}
+const size=Buffer.byteLength(html)+Buffer.byteLength(js)+Array.from(assets).reduce((n,f)=>n+statSync('dist/'+f).size,0)
+console.log('Links, assets and 303 WebAssembly cases passed. Home HTML, JS, CSS, fonts, SVG and portrait in bytes:',size)
 
 import {reports} from '../src/content/reports.mjs'
 import {render} from '../src/reports/render.mjs'
